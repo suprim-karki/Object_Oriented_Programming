@@ -15,8 +15,11 @@ import java.util.Optional;
 @RestController
 public class ProductController {
 
-    @Autowired 
-    private ProductService productService;
+    private final ProductService productService;
+    
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     @GetMapping("/products")
     public List<Product> getAllProducts(){
