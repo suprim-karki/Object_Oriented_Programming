@@ -1,54 +1,52 @@
 package uk.ac.westminster.products_api;
 
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.GetMapping;
+import uk.ac.westminster.products_api.exception.ProductNotFoundException;
+import uk.ac.westminster.products_api.repository.ProductRepository;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
 import java.util.ArrayList;
+import java.util.List;
 
-@Service 
+@Service
 public class ProductService {
-    private List<Product> products = new ArrayList<>();
-    private Long nextID = 1L;
 
-    public ProductService(){
-        products.add(new DigitalProduct(nextID++, "Clean Code (E-book)", 29.99, "/downloads/clean-code.pdf",4.2));
+    private final ProductRepository productRepository;
 
-        products.add(new PhysicalProduct(nextID++,"27-inch Monitor", 249.99, 5.4,"61cm x 41cm x 18cm"));
-    }
-    
-    public List<Product> getAllProducts(){
-        return products;
+    public ProductService(ProductRepository productRepository) {
+        this.productRepository = productRepository;
     }
 
-    public Optional<Product> getProductById(Long id){
-        return products.stream().filter(p -> p.getId().equals(id)).findFirst();
+    public List<Product> getAllProducts() {
+        return productRepository.findAll();
     }
 
-    public Product addProduct(Product product){
-        product.setId(nextID++);
-        products.add(product);
-        return product;
+    public Product getProductById(Long id) {
+        return productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
+    }
+
+    public Product addProduct(Product product) {
+        return productRepository.save(product);
     }
 
     public void deleteProduct(Long id) {
-        products.removeIf(p -> p.getId().equals(id));
+        if (productRepository.findById(id).isEmpty()) {
+            throw new ProductNotFoundException(id);
+        }
+        productRepository.delete(id);
     }
 
     public List<Product> findByName(String name) {
-        return products.stream()
-        .filter(p -> p.getName().contains(name))
-        .toList();
+        return productRepository.findAll().stream()
+                .filter(p -> p.getName() != null && p.getName().contains(name))
+                .toList();
     }
 
     public List<String> getAllSummaries() {
         List<String> summaries = new ArrayList<>();
-        for (Product p : products) {
+        for (Product p : productRepository.findAll()) {
             summaries.add(p.getSummary());
         }
-            return summaries;
+        return summaries;
     }
 }
