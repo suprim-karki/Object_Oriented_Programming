@@ -1,37 +1,86 @@
 @startuml
+skinparam classAttributeIconSize 0
 
 class Product {
-    - id : Long
-    - name : String
-    - price : double
-    + getId() : Long
-    + getName() : String
-    + getPrice() : double
-    + setId(id : Long) : void
-    + setName(name : String) : void
-    + setPrice(price : double) : void
+  - id : Long
+  - name : String
+  - price : double
+  + getId() : Long
+  + getName() : String
+  + getPrice() : double
+  + setId(id : Long) : void
+  + setName(name : String) : void
+  + setPrice(price : double) : void
+  + getSummary() : String
 }
+
+interface ProductRepository {
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + save(product : Product) : Product
+  + delete(id : Long) : void
+}
+
+class InMemoryProductRepository {
+  - store : Map<Long, Product>
+  - nextId : Long
+  + save(product : Product) : Product
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + delete(id : Long) : void
+}
+
+class ProductNotFoundException {
+  + ProductNotFoundException(id : Long)
+}
+
+class ErrorResponse {
+  - message : String
+  - status : int
+  - timestamp : LocalDateTime
+  + ErrorResponse(message : String, status : int)
+  + getMessage() : String
+  + getStatus() : int
+  + getTimestamp() : LocalDateTime
+}
+
+class GlobalExceptionHandler {
+  + handleNotFound(ex : ProductNotFoundException) : ResponseEntity<ErrorResponse>
+}
+
 class ProductService {
-    - products : List<Product>
-    - nextId : Long
-    + getAllProducts() : List<Product>
-    + getProductById(id : Long) : Optional<Product>
-    + addProduct(product : Product) : Product
-    + deleteProduct(id : Long) : void
-    + findByName(name : String) : List<Product>
+  - productRepository : ProductRepository
+  + ProductService(productRepository : ProductRepository)
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : Product) : Product
+  + deleteProduct(id : Long) : void
+  + findByName(name : String) : List<Product>
+  + getAllSummaries() : List<String>
 }
+
 class ProductController {
-    - productService : ProductService
-    + getAllProducts() : List<Product>
-    + getProductById(id : Long) : Product
-    + addProduct(product : Product) : Product
-    + deleteProduct(id : Long) : void
+  - productService : ProductService
+  + ProductController(productService : ProductService)
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : DigitalProduct) : Product
+  + deleteProduct(id : Long) : void
+  + search(name : String) : List<Product>
+  + getSummaries() : List<String>
 }
 
-' ..> is a dependency: DASHED line, open arrow
+' <|.. realisation (implements): DASHED line, hollow triangle
+ProductRepository <|.. InMemoryProductRepository
+
+' ..> dependency (uses): DOTTED line, open arrow
 ProductController ..> ProductService
+ProductService ..> ProductRepository
+ProductService ..> ProductNotFoundException
+GlobalExceptionHandler ..> ProductNotFoundException
+GlobalExceptionHandler ..> ErrorResponse
 
-' --> is an association: SOLID line
+' --> association / creation: SOLID line
+InMemoryProductRepository --> Product
 ProductService --> Product
-
 @enduml

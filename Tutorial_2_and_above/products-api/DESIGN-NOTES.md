@@ -1,0 +1,5 @@
+# Design Notes
+
+- **Modularity:** By introducing the `ProductRepository` interface and moving in-memory storage into `InMemoryProductRepository`, `ProductService` applies dependency inversion and separation of concerns so domain logic in `ProductService` is decoupled from how `Product` records are stored.
+- **Testability:** Constructor injection on `ProductController` and `ProductService` makes it possible to instantiate `ProductService` in unit tests with a stub or mock `ProductRepository` directly rather than relying on `@Autowired` field injection and a Spring application context.
+- **Swap Test:** Replacing `InMemoryProductRepository` with a database-backed implementation of `ProductRepository` would only require adding the new repository implementation and configuring bean selection, leaving `ProductService` and `ProductController` unchanged.
