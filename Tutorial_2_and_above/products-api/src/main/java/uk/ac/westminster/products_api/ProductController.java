@@ -1,6 +1,5 @@
 package uk.ac.westminster.products_api;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -10,7 +9,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class ProductController {
@@ -28,7 +26,7 @@ public class ProductController {
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id){
-        return productService.getProductById(id).orElse(null);
+        return productService.getProductById(id);    
     }
     
     // Temporary fix while Product is abstract: Jackson needs a concrete subclass to deserialise JSON

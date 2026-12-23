@@ -17,10 +17,7 @@ public abstract class Product {
     public Long getId() { 
         return id; 
     }
-    
-    // After commenting getName, the name field disappeared in the response and no error was shown.
-    // For a large project with several fields, it is difficult to notice it and I would use frontend to help me notice the missing fields.
-
+   
     public String getName() { 
         return name; 
     }
@@ -38,6 +35,9 @@ public abstract class Product {
     }
 
     public void setPrice(double price){
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
         this.price=price;
     }
 
