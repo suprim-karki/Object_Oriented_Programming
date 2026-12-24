@@ -28,3 +28,17 @@ Figure 1 (`docs/diagrams/class-diagram.png`) shows the service pointing at the i
 ### 4. State the trade-off
 
 Storage is in memory to keep the scope on object-oriented design. The cost is that added products are lost on restart, and two running copies of the application would not share data. Moving to a database would need a new class that implements `ProductRepository`, plus database settings, but no change to the logic in `ProductService`.
+
+## Self-audit
+
+| LO | Evidence | Status |
+|---|---|---|
+| LO1 | `Product` (abstract, private fields, price check), `DigitalProduct`, `PhysicalProduct`, `Discountable`, `ProductService.getAllSummaries` | Done |
+| LO2 | 200, 201 and 204 in `ProductController`, 404 in `GlobalExceptionHandler`, constructor injection | Done |
+| LO3 | Layer audit above, `ProductRepository`, 20 tests in `src/test/java`, but no `@WebMvcTest` | Missing |
+| LO4 | Rationale above and `TESTING-NOTES.md`, but no sustainability and ethics points | Missing |
+| LO5 | `docs/diagrams`, `docs/images`, Git history, but no AI-use notes | Missing |
+
+## Still to do
+
+- Improve the codes
