@@ -1,0 +1,115 @@
+@startuml
+title Products API class diagram
+hide circle
+skinparam classAttributeIconSize 0
+
+class ProductController <<RestController>> {
+  - productService : ProductService
+  + ProductController(productService : ProductService)
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : DigitalProduct) : Product
+  + deleteProduct(id : Long) : void
+  + search(name : String) : List<Product>
+  + getSummaries() : List<String>
+}
+
+class ProductService <<Service>> {
+  - productRepository : ProductRepository
+  + ProductService(productRepository : ProductRepository)
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : Product) : Product
+  + deleteProduct(id : Long) : void
+  + findByName(name : String) : List<Product>
+  + getAllSummaries() : List<String>
+}
+
+interface ProductRepository <<interface>> {
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + save(product : Product) : Product
+  + delete(id : Long) : void
+}
+
+class InMemoryProductRepository <<Repository>> {
+  - store : Map<Long, Product>
+  - nextId : Long
+  + InMemoryProductRepository()
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + save(product : Product) : Product
+  + delete(id : Long) : void
+}
+
+abstract class Product {
+  - id : Long
+  - name : String
+  - price : double
+  + setPrice(price : double) : void
+  + {abstract} getSummary() : String
+}
+
+interface Discountable <<interface>> {
+  + applyDiscount(rate : double) : void
+  + getDiscountedPrice() : double
+}
+
+class DigitalProduct {
+  - downloadUrl : String
+  - fileSizeMB : double
+  - discountedPrice : double
+  + getSummary() : String
+  + applyDiscount(rate : double) : void
+  + getDiscountedPrice() : double
+}
+
+class PhysicalProduct {
+  - weightKg : double
+  - dimensions : String
+  - discountedPrice : double
+  + getSummary() : String
+  + applyDiscount(rate : double) : void
+  + getDiscountedPrice() : double
+}
+
+class GlobalExceptionHandler <<ControllerAdvice>> {
+  + handleNotFound(ex : ProductNotFoundException) : ResponseEntity<ErrorResponse>
+}
+
+class ErrorResponse {
+  - message : String
+  - status : int
+  - timestamp : LocalDateTime
+  + ErrorResponse(message : String, status : int)
+}
+
+class ProductNotFoundException {
+  + ProductNotFoundException(id : Long)
+}
+
+class RuntimeException
+
+' inheritance (extends): solid line, hollow triangle at the parent
+Product <|-- DigitalProduct
+Product <|-- PhysicalProduct
+RuntimeException <|-- ProductNotFoundException
+
+' realisation (implements): dashed line, hollow triangle at the interface
+Discountable <|.. DigitalProduct
+Discountable <|.. PhysicalProduct
+ProductRepository <|.. InMemoryProductRepository
+
+' association (a field of that type): solid line, open arrowhead
+ProductController --> ProductService
+ProductService --> ProductRepository
+InMemoryProductRepository --> Product : stores
+
+' dependency (uses, no field): dashed line, open arrowhead
+ProductService ..> ProductNotFoundException : throws
+GlobalExceptionHandler ..> ProductNotFoundException : handles
+GlobalExceptionHandler ..> ErrorResponse : creates
+
+note "Other getters, setters and model\nconstructors omitted" as N1
+
+@enduml
