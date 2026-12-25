@@ -8,9 +8,7 @@ The repository documents my learning progress throughout the module, including t
 
 Initially, I planned to organise the tutorial work into separate folders for every week or tutorial. However, as the tutorials progressed, I realised that the new exercises were often designed to extend the existing project rather than start a completely new one.
 
-Therefore, from Tutorial 3 onwards, I decided to keep the continuing work in one place. This makes it easier to build on previous exercises, reuse existing classes, and develop the application as new requirements are introduced.
-
-Tutorial 0 and Tutorial 1 remain in their own folders to preserve the earlier versions of the work.
+Tutorials 1 to 9 are therefore maintained together in `Tutorial-1-to-9`. This consolidated project contains the continuing work from all of those tutorials, making it easier to build on previous exercises, reuse existing classes, and develop the application as new requirements are introduced. Tutorial 0 remains in its own folder to preserve the earlier version of the work.
 
 ## Project Structure
 
@@ -19,14 +17,14 @@ Tutorial 0 and Tutorial 1 remain in their own folders to preserve the earlier ve
     │   └── products-api/
     ├── Tutorial_1/
     │   └── products-api/
-    ├── Tutorial_3_&_above/
+    ├── Tutorial-1-to-9/
     │   └── products-api/
     ├── .gitignore
     └── README.md
 
 ### Folder Overview
 
-The folder arrangement reflects how the tutorial work developed. Not every tutorial has a separate project because later exercises may depend on the code created in earlier sessions.
+The folder arrangement reflects how the tutorial work developed. `Tutorial-1-to-9` contains the combined work for Tutorials 1 through 9; later exercises build on the code created in earlier sessions.
 
 ## Important: Before Running the Application
 
@@ -35,8 +33,7 @@ The folder arrangement reflects how the tutorial work developed. Not every tutor
 For example:
 
 - Tutorial 0: `Tutorial_0/products-api/`
-- Tutorial 1: `Tutorial_1/products-api/`
-- Tutorial 3 onwards: `Tutorial_3_&_above/products-api/`
+- Tutorials 1 to 9: `Tutorial-1-to-9/products-api/`
 
 If you are using an IDE such as IntelliJ IDEA, open the relevant `products-api` folder as the project.
 
@@ -76,7 +73,7 @@ Swagger UI allows you to view the available API endpoints, inspect their details
 
 The purpose of this repository is to apply the concepts taught in the OOP module through practical coding exercises. It also provides a record of how the application develops over time as new requirements are introduced.
 
-Rather than treating each tutorial as an entirely separate project, the continuing structure from Tutorial 3 onwards allows me to build on existing code, improve my understanding, and practise developing a more complete application.
+Rather than treating each tutorial as an entirely separate project, the consolidated Tutorials 1 to 9 project allows me to build on existing code, improve my understanding, and practise developing a more complete application.
 
 ## Notes
 
